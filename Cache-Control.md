@@ -1,4 +1,4 @@
-An important feature of HTTP is that servers can retain some form of control over their data, even after they are sent to the clients, through possible intermediary caches. This control specifies whether, when and how long responses might be cached. Since the server controls the data, it makes sense for the server to know how long it can be cached without losing its validity for example.
+An important feature of HTTP is that servers can retain some form of control over their data, even after they are sent to the clients through possible intermediary caches. This control specifies whether, when and how long responses might be cached. Since the server controls the data, it makes sense for the server to know how long it can be cached without losing its validity for example.
 
 However, sometimes the clients have access to some knowledge which suggests or requires that the cache be controlled from the client side. Examples include:
  * Client that modifies some resource and wants to immediately check another resource's state that is probably dependent on this change would want to disallow caching on the latter request
