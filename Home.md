@@ -66,6 +66,7 @@ public interface Appliance {
       return !isOn();
    }
 }
+```
 
 Let's also assume, that there is a `MediaType` defined (see relevant chapter on how to do that) for a state of an appliance that maps to the following object:
 
