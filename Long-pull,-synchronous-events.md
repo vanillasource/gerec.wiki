@@ -37,7 +37,7 @@ If that all is given, the code to make the long-pull can be implemented like thi
 
 ```java
 eventsReference.get(
-   new LineBasedCollectionType<>("application/vnd.company.machinestatsstream", MACHINE_STATS_TYPE)
+   new LineBasedCollectionType<>("application/vnd.company.machinestatsstream-v1", MACHINE_STATS_TYPE)
 ).getContent().process(
    stat -> System.out.println("New stat received: "+stat)
 );
