@@ -141,7 +141,7 @@ That's it! This will generate and parse this json message:
 {
    "name": "John",
    "age": "39",
-   "spouse": "/jane"
+   "spouse": { "href": "/jane" }
 }
 ```
 
