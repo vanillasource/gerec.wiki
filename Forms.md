@@ -12,7 +12,7 @@ So what is the difference? The Forms, and how to construct the GET request is de
 
 ### Forms in Gerec
 
-Gerec has its own Forms, which can be used easily used and customized to fit most of the use-cases. Its format depends of course on the exact media-type doing the serializing and deserializing, but with the bundled Jackson media-type forms look like this:
+Gerec has its own Forms, which can be easily used and customized to fit most of the use-cases. Its format depends of course on the exact media-type doing the serializing and deserializing, but with the bundled Jackson media-type forms look like this:
 
 ```json
 { 
