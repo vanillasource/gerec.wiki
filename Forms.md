@@ -46,7 +46,7 @@ AcceptMediaType<SearchPage> SEARCH_PAGE_TYPE =
       new JacksonMediaType<>(SearchForm.class, "application/vnd.company.searchpage-v1+json")
    );
 ```
-The `FormAwareAcceptMediaType` wrapper adds the semantics of a `Form` to the given inner media-type. The inner media-type can be the JSON-based, XML-based or completely custom. This means the appearance of a `Form` can be controlled and customized by the client developer.
+The `FormAwareAcceptMediaType` wrapper adds the semantics of a `Form` to the given inner media-type. The inner media-type can be JSON-based, XML-based or completely custom. This means the appearance of a `Form` can be controlled and customized by the client developer.
 
 Then a search page can be accessed exactly like every other resource:
 
