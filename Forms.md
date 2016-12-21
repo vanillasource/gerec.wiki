@@ -14,7 +14,7 @@ When designing a Media-Type the exact same concept is used. The Media-Type descr
 
 ### Forms in Gerec
 
-Most of the work to support Forms is generic, therefore Gerec has its own Forms, which can be easily used and customized to fit most of the use-cases. There is no inherent "format" for the Forms, but with the bundled Jackson media-type supports Forms in this format:
+Most of the work to support Forms is generic, therefore Gerec has its own Forms, which can be easily used and customized to fit most of the use-cases. There is no inherent "format" for the Forms, but with the bundled Jackson media-type it looks like this:
 
 ```json
 { 
@@ -22,7 +22,7 @@ Most of the work to support Forms is generic, therefore Gerec has its own Forms,
   "method": "GET"
 }
 ```
-This structure is mapped to the interface `Form`, which has a `submit()` method, and can be used to set specific parameters. The `submit()` method will submit the form through the method given by the server side, and to the target URI given by the server.
+This structure is mapped to the interface `Form`, which can be used to set specific parameters and submit the result. The `submit()` method will submit the form through the method given by the server side, to the target URI given by the server.
 
 ### Mapping a Form
 
