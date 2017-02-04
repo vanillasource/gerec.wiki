@@ -1,4 +1,4 @@
-Sometimes servers support multiple equivalent media-types (representation formats) for the same resource. For example the same data is represented as *json* or *xml*, based on the client's preferences. For example: "application/vnd.company.person-v1+**json**" and "application/vnd.company-v1+**xml**". Because this is the same data, it should also be mapped to the same class.
+Sometimes servers support multiple equivalent media-types (representation formats) for the same resource. For example the same data is represented as *json* or *xml*, based on the client's preferences. For example: "application/vnd.company.person-v1+**json**" and "application/vnd.company.person-v1+**xml**". Because this is the same data, it should also be mapped to the same class.
 
 Another example is to support multiple versions of the same representation format. For example a client prepares to support both old and new formats in order to be compatible with old and new server instances. This assumes that these formats do not have any incompatibilities. For example: "application/vnd.company.person-**v1**+json" and "application/vnd.company.person-**v2**+json".
 
