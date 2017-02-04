@@ -41,7 +41,7 @@ Then, the media-type needs to be created:
 
 ```java
 AcceptMediaType<SearchPage> SEARCH_PAGE_TYPE = 
-    new JacksonMediaType<>(SearchForm.class, "application/vnd.company.searchpage-v1+json")
+    new JacksonMediaType<>(SearchPage.class, "application/vnd.company.searchpage-v1+json")
 ```
 
 Then a search page can be accessed exactly like every other resource:
@@ -60,4 +60,4 @@ searchForm.put("q", "my search term");
 Response<ResultPage> resultPage = searchForm.submit(RESULT_PAGE_TYPE);
 ```
 
-After setting the necessary values, the `submit()` method needs to be called with the expected (known) result media-types.
+After setting the necessary values, the `submit()` method needs to be called with the expected result media-types.
