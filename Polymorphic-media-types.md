@@ -33,7 +33,7 @@ It would be better however, if the client could specify that it can parse either
 
 ```java
 Person person = personReference.get(
-   new PolymorphicTypes<>(asList(PERSON_TYPE, EMPLOYEE_TYPE, MANAGER_TYPE))
+   new PolymorphicAcceptType<>(asList(PERSON_TYPE, EMPLOYEE_TYPE, MANAGER_TYPE))
 ).getContent();
 ```
 
