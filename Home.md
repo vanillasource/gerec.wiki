@@ -38,15 +38,23 @@ As described above, the very first `ResourceReference` has to be instantiated ma
 This is an example code to create the initial reference with Apache HttpClient backend:
 
 ```java
-HttpClient httpClient = HttpClientBuilder.create().build();
-ResourceReference rootReference =
-   new HttpClientResourceReference(() -> httpClient, URI.create("http://api.company.com/"));
+CloseableHttpAsyncClient httpClient = HttpAsyncClients.createDefault();
+AsyncResourceReference rootReference =
+   new AsyncHttpClientResourceReference(
+      new AsyncApacheHttpClient(httpClient), 
+      URI.create("http://api.company.com/"));
 ```
-The `HttpClient` from Apache can be configured according to the requirements of the client. Caching should be usually added, cookie management, authentication management, etc. See [Apache HttpClient](https://hc.apache.org/httpcomponents-client-ga/) documentation for more details.
+The `HttpAsyncClient` from Apache can be configured according to the requirements of the client. Caching should be usually added, cookie management, authentication management, etc. See [Apache HttpAsyncClient](https://hc.apache.org/httpcomponents-asyncclient-dev/) documentation for more details.
 
-The first parameter of the reference, is not a `HttpClient`, but a `Supplier<HttpClient>`. This is to enable the decoupling of the `HttpClient` if the `ResourceReference` is serialized. If you need to serialize references, you need to construct a serializable supplier for the `HttpClient`. Otherwise the lambda expression above will do fine.
+Note, that the very first `ResourceReference` is actually an asynchronous one. This is because of the asynchronous-first design, which means that all operations are asynchronous under the hood. This fact can be hidden however, by converting the asynchronous reference to a synchronous one:
 
-The second argument to the `HttpClientResourceReference` is the actual initial URI.
+```java
+ResourceReference syncRootReference = rootReference.sync();
+```
+
+Usually the `HttpAsyncClient` from Apache can not be serialized, which makes the whole reference non-serializable. Either the passed object must be turned serializable, which some dependency injection libraries do by creating a serializable wrapper transparently, or there is another constructor of the `AsyncApacheHttpClient` which takes a `Supplier<HttpAsyncClient>`, which enables an indirection to produce a serializable `Supplier` object.
+
+The second argument to the `AsyncHttpClientResourceReference` is the actual initial URI.
 
 ### Design of a Client
 
