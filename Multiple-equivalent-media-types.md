@@ -6,7 +6,7 @@ When the client library would like to support both (or more) formats mapped to t
 
 ```java
 Person person = personReference.get(
-   new SameTypeAlternatives<>(asList(PERSON_JSON_TYPE, PERSON_XML_TYPE))
+   new SameTypesMediaType<>(asList(PERSON_JSON_TYPE, PERSON_XML_TYPE))
 ).getContent();
 ```
 
