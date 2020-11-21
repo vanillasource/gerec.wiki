@@ -1,4 +1,4 @@
-It is possible to "suspend" arbitrary requests with all its data and resume / execute it
+It is possible to "suspend" arbitrary requests with all their data and resume / execute it
 at a later point in time. As the "suspended" request is in the form of a byte array, it is
 possible to persist, serialize or transfer the call without any additional dependencies.
 
