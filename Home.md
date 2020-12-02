@@ -114,7 +114,8 @@ public final class RestAppliance implements Appliance {
 
 The REST style implies that clients choose server provided options to execute functionality against it. Just as in normal
 HTML web-applications this is done through *Forms*. The REST Appliance is therefore created with the current state
-(whether it's on) and the two forms necessary to switch it to a certain state
+(whether it's on) and the two forms necessary to switch it to a certain state.
+
 Note, that there are no URIs, paths, or path templates that are hardcoded in this object.
 
 The only things missing is the definition of `Appliance.TYPE`. While it is perfectly possible to
