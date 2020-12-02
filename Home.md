@@ -60,13 +60,13 @@ The second argument to the `AsyncHttpClientResourceReference` is the actual init
 
 The design of the client should follow normal API design principles. The interface should be designed to hide the fact, that the functionality is implemented through accessing remote RESTful HTTP resources.
 
-Let's consider a simple service to switch a remote virtual server (or docker image, etc.) on and off. An interface for such a function would maybe look like this:
+Let's consider a simple service to switch a remote appliance (a virtual server or a docker image, etc.) on and off. An interface for such a function would maybe look like this:
 
 ```java
 public interface Appliance {
-   void on();
+   Appliance on();
 
-   void off();
+   Appliance off();
 
    boolean isOn();
 
@@ -75,81 +75,71 @@ public interface Appliance {
    }
 }
 ```
-
-Let's also assume, that there is a `MediaType` defined (see relevant chapter on how to do that) for a state of an appliance that maps to the following object:
-
-```java
-public enum PowerState {
-   ON, OFF;
-}
-```
-
-Then the appliance could be implemented this way:
+This object is written in an immutable style, where the mutating operations return a new version of the object itself. It
+is a bit safer and easier to do it this way, but mutable objects can also work if needed.
+Then the appliance could be implemented through REST this way:
 
 ```java
-public class RestAppliance implements Appliance {
-   private ResourceReference applianceReference;
+public final class RestAppliance implements Appliance {
+   private final boolean on;
+   private final Form onForm;
+   private final Form offForm;
 
-   public RestAppliance(ResourceReference applianceReference) {
-      this.applianceReference = applianceReference;
+   public RestAppliance(boolean on, Form onForm, Form offForm) {
+      this.on = on;
+      this.onForm = onForm;
+      this.offForm = offForm;
    }
 
    @Override
-   public void on() {
-      applianceReference.put(POWERSTATE_TYPE, PowerState.ON);
+   public Appliance on() {
+      return onForm
+         .submit(Appliance.TYPE)
+         .getContent();
    }
 
    @Override
-   public void off() {
-      applianceReference.put(POWERSTATE_TYPE, PowerState.OFF);
+   public Appliance off() {
+      return offForm
+         .submit(Appliance.TYPE)
+         .getContent();
    }
 
    @Override
    public boolean isOn() {
-      return applianceReference.get(POWERSTATE_TYPE).getContent() == PowerState.ON;
+      return on;
    }
 }
 ```
 
-The first thing to notice, that there is no instantiation of the `ResourceReference`. This is intentional, as the service itself could be created by following links from another client. All implementations *should* get their required `ResourceReference` as constructor parameters.
+The REST style implies that clients choose server provided options to execute functionality against it. Just as in normal
+HTML web-applications this is done through *Forms*. The REST Appliance is therefore created with the current state
+(whether it's on) and the two forms necessary to switch it to a certain state
+Note, that there are no URIs, paths, or path templates that are hardcoded in this object.
 
-The `isOn()` method always makes a request to determine whether the appliance is on. This is also a best practice. Remember, that the server, if implemented correctly will include cache control information into the responses, which the HttpClient can interpret. In effect the HttpClient will probably cache the responses, so there won't be always a physical request to the server made. When calling `on()` or `off()` the cache will automatically invalidate any respones it may have cached, so the next response from `isOn()` will be consistent.
-
-While this example might be trivial, more complex clients should still share the same basic design.
+The only things missing is the definition of `Appliance.TYPE`. While it is perfectly possible to
+manually define how a message is to be parsed, for this simple example an automatic, reflection-based
+library like Jackson is good enough. See below.
 
 ### Reflection based types with Jackson
 
 Instead of manually implementing `MediaType`s, there is an integration available to [Jackson](https://github.com/FasterXML/jackson), the reflection-based JSON generating and parsing library.
 
-To use it, it is assumed that anemic protocol objects will be created to be used as protocol definitions. These objects *should not* be re-used as model objects, and should be clearly separated.
-
-A person protocol object might look like this:
+Using it is for the example above it is as easy as:
 
 ```java
-public class Person {
-   private String name;
-   private int age;
-   private ResourceReference spouse;
-
-   ...ctor, getters, setters...
-}
+public static final TYPE = new JacksonMediaType<>(RestAppliance.class, "application/vnd.company.appliance-v1+json");
 ```
 
-Notice, that the protocol object can contain `ResourceReference` objects as fields. These will be automatically generated as URI values, and will be parsed as URI values as well.
+Notice, that the protocol object can contain `Form` objects, as well as `AsyncForm`, `ResourceReference` or `AsyncResourceReference` objects as fields. These will be automatically generated as URI values, and will be parsed as URI values as well.
 
-To create a `MediaType` for this person protocol class:
-
-```java
-new JacksonMediaType<>(Person.class, "application/vnd.company.person-v1+json");
-```
-
-That's it! This will generate and parse this json message:
+That's it! This will parse this json message:
 
 ```json
 {
-   "name": "John",
-   "age": "39",
-   "spouse": { "href": "/jane" }
+   "on": "true",
+   "onForm": { "href": "/appliance/123/on", "method": "post" },
+   "offForm": { "href": "/appliance/123/off", "method": "post" }
 }
 ```
 
