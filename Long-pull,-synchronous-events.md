@@ -23,7 +23,7 @@ public class MachineStats {
    private Percentage cpu;
    private Size memory;
    
-   ...ctor, getters, setters...
+   ...
 }
 ```
 
