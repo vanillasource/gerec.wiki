@@ -129,7 +129,8 @@ Instead of manually implementing `MediaType`s, there is an integration available
 Using it is for the example above it is as easy as:
 
 ```java
-public static final TYPE = new JacksonMediaType<>(RestAppliance.class, "application/vnd.company.appliance-v1+json");
+public static final MediaType<RestAppliance> TYPE =
+   new JacksonMediaType<>(RestAppliance.class, "application/vnd.company.appliance-v1+json");
 ```
 
 Notice, that the protocol object can contain `Form` objects, as well as `AsyncForm`, `ResourceReference` or `AsyncResourceReference` objects as fields. These will be automatically generated as URI values, and will be parsed as URI values as well.
