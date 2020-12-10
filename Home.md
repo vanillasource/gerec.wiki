@@ -28,7 +28,7 @@ and similarly `post()`, `put()`, `delete()`.
 
 3. Methods that return a `Request`, and intermediate step that can be either suspended
 or sent to the server. For example `Request prepareGet()`, and similarly
-`preparePost(), `preparePut()`, `prepareDelete()`, `prepareHead()`, `prepareOptions()`.
+`preparePost()`, `preparePut()`, `prepareDelete()`, `prepareHead()`, `prepareOptions()`.
 
 ### Intended usage
 
