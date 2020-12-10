@@ -4,35 +4,34 @@ possible to persist, serialize or transfer the call without any additional depen
 
 ## Suspending a Reference call
 
-To suspend a call to an `AsyncResourceReference`, use the following code:
+To suspend a call to an `ResourceReference`, use the following code:
 
 ```java
-byte[] suspendedCall = reference.suspend(ref -> ref.get(Person.TYPE));
+byte[] suspendedCall = reference.prepareGet().suspend();
 ```
 
-This will suspend the `GET` request that will get a `Person` representation from the server. The
+This will suspend the `GET` request to the resource given. The
 resulting byte array is completely independent of its environment and can be persisted to database
 to be retrieved at a later time, or transferred to a different JVM, etc.
 
 To resume and execute the suspended call a working reference is needed.
 
 ```java
-Person person = reference.execute(suspendedCall, Person.TYPE).join().getContent();
+Person person = reference.resume(suspendedCall, Person.TYPE).join();
 ```
-
-Note, that the `Person.TYPE` is needed again to be able to read the response correctly from the server.
 
 Suspending a call takes the whole request into account, with all headers like cache-control ones or custom headers, and even
 the content if there is one.
 
 ## Suspending a Form
 
-Submitting forms can also be suspended, since those also translate to an HTTP request. To suspend a form use:
+Forms can also be suspended, since those also translate to an HTTP request. To suspend a form use:
 
 ```java
 byte[] suspendedCall = form
    .put("newName", "Jack")
-   .suspend(Person.TYPE);
+   .prepareSubmit()
+   .suspend();
 ```
 
 This suspends the form with all the information already filled out. Executing the suspended call is effectively equal to the
@@ -41,7 +40,7 @@ request that would be generated with calling `submit()` here instead of `suspend
 Executing the suspended form is the same as executing direct HTTP methods. It is done using an arbitrary reference:
 
 ```java
-Person person = reference.execute(suspendedCall, Person.TYPE).join().getContent();
+Person person = reference.resume(suspendedCall, Person.TYPE).join();
 ```
 
 This executing submits the suspended form above.
