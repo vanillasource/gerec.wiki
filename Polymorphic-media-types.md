@@ -40,7 +40,7 @@ If we were to make the following request:
 Manager manager = personReference.get(MANAGER_TYPE).join();
 ```
 
-Then the resulting `manager` will be always exactly `Manager` Class, since the given media-type will always send "application/vnd.company.manager-v1+json" (or something similar). The client may not know in advance what kind of *person* a reference points to however, therefore can not really either a manager nor an employee.
+Then the resulting `manager` will be always exactly of type `Manager`, since the given media-type the client requests will always be "application/vnd.company.manager-v1+json" (or something similar). The client may not know in advance what kind of *person* a reference points to however, therefore can not really use either a manager nor an employee.
 
 It would be beneficial in this case, if the client could specify that it can parse either a `Manager` or an `Employee`, whichever fits best according to the server. This is indeed possible with the following code:
 
