@@ -7,7 +7,7 @@ When the client library would like to support both (or more) formats mapped to t
 ```java
 Person person = personReference.get(
    new SameTypesMediaType<>(asList(PERSON_JSON_TYPE, PERSON_XML_TYPE))
-).getContent();
+).join();
 ```
 
 This would help make the client more forward compatible in case one of the formats would be deprecated, no longer supported, or if there are multiple servers some of which support only *json* and others only *xml*.
