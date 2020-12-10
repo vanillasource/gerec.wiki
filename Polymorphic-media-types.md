@@ -1,6 +1,6 @@
 It is possible to create media-types in which the response object is not of fixed type, but an implementation of an interface, or subclasses of some base-class. The selection being deferred to the server side.
 
-This might be appropriate, where the server supports multiple representations of a single resource, where these representations contain different behavior, or a different amount of data based on some hierarchical relationship between different types of the resource.
+This might be appropriate, where the server supports multiple representations of a single resource, where the representations might contain different behavior or different amounts of data based on some hierarchical relationship between different types of the resource.
 
 Let's assume that a server is capable of supplying a representation of a *person* on some URI. Let's also assume, that the server implements content-negotiation, and will select different representations of a *person* based on what kind of *person* it is (employee or manager let's say), and the capabilities of the client asking.
 
