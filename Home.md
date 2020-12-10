@@ -11,16 +11,24 @@ is the `ResourceReference`, which represents a reference to a remote resource. I
 all the usual HTTP methods (GET, POST, PUT, DELETE, HEAD, OPTIONS), and is implemented by
 keeping a URI to the remote resource.
 
-`ResourceReference`s are serializable objects, suitable for storage, or sharing between JVMs.
-
 When using a HTTP method through a `ResourceReference` which can have a content or response body,
 a `MediaType` has to be specified. These come in two separate forms, `AcceptMediaType`s specify
 types that can be parsed from a response, and `ContentMediaType`s that can be sent to a
 server. A `MediaType` is both an `AcceptMediaType` and a `ContentMediaType`.
 
-After any method is called, there is a `Response` object returned, which contains meta-information
-about the response from server. Most methods however also contain a typed body, this is represented
-by the `ContentResponse<T>`, where `T` is the type defined by the given `AcceptMediaType`.
+All methods in a `ResourceReference` are asynchronous and return a `CompletableFuture` object.
+Based on the content of this future object, methods can be grouped into three categories:
+
+1. Methods that return the response body. For example `CompletableFuture<T> get(AcceptMediaType<T> type)`,
+and similarly `post()`, `put()`, `delete()`.
+
+2. Methods that return `Response` or `ContentResponse`. For example 
+`CompletableFuture<ContentResponse<T>> getResponse(AcceptMediaType<T> type)`, and similarly
+`postResponse()`, `putResponse(), `deleteResponse()`, `headResponse()`, `optionsResponse()`.
+
+3. Methods that return a `Request`, and intermediate step that can be either suspended
+or sent to the server. For example `Request prepareGet()`, and similarly
+`preparePost(), `preparePut()`, `prepareDelete()`, `prepareHead()`, `prepareOptions()`.
 
 ### Intended usage
 
@@ -39,22 +47,16 @@ This is an example code to create the initial reference with Apache HttpClient b
 
 ```java
 CloseableHttpAsyncClient httpClient = HttpAsyncClients.createDefault();
-AsyncResourceReference rootReference =
-   new AsyncHttpClientResourceReference(
+ResourceReference rootReference =
+   new HttpClientResourceReference(
       new AsyncApacheHttpClient(httpClient), 
       URI.create("http://api.company.com/"));
 ```
 The `HttpAsyncClient` from Apache can be configured according to the requirements of the client. Caching should be usually added, cookie management, authentication management, etc. See [Apache HttpAsyncClient](https://hc.apache.org/httpcomponents-asyncclient-dev/) documentation for more details.
 
-Note, that the very first `ResourceReference` is actually an asynchronous one. This is because of the asynchronous-first design, which means that all operations are asynchronous under the hood. This fact can be hidden however, by converting the asynchronous reference to a synchronous one:
-
-```java
-ResourceReference syncRootReference = rootReference.sync();
-```
-
 Usually the `HttpAsyncClient` from Apache can not be serialized, which makes the whole reference non-serializable. Either the passed object must be turned serializable, which some dependency injection libraries do by creating a serializable wrapper transparently, or there is another constructor of the `AsyncApacheHttpClient` which takes a `Supplier<HttpAsyncClient>`, which enables an indirection to produce a serializable `Supplier` object.
 
-The second argument to the `AsyncHttpClientResourceReference` is the actual initial URI.
+The second argument to the `HttpClientResourceReference` is the actual initial URI.
 
 ### Design of a Client
 
@@ -95,14 +97,14 @@ public final class RestAppliance implements Appliance {
    public Appliance on() {
       return onForm
          .submit(Appliance.TYPE)
-         .getContent();
+         .join();
    }
 
    @Override
    public Appliance off() {
       return offForm
          .submit(Appliance.TYPE)
-         .getContent();
+         .join();
    }
 
    @Override
