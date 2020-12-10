@@ -30,5 +30,6 @@ Notice, that the link can be mapped to a `ResourceReference` object. The produce
 To generate the actual media-type, suitable for both content and accept types is created this way:
 
 ```java
-MediaType<Person> personMediaType = new JacksonMediaType<>(Person.class, "application/vnd.company.person-v1+json");
+MediaType<Person> personMediaType =
+   new JacksonMediaType<>(Person.class, "application/vnd.company.person-v1+json");
 ```
