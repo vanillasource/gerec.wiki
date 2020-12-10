@@ -23,7 +23,7 @@ public class Employee implements Person {
    }
 }
 
-public class Manager extends Employee {
+public class Manager implements Person {
    private int monthlySalary;
    private double performanceRatio;
 
