@@ -33,7 +33,7 @@ public class SearchPage {
    private String greetingMessage;
    private Form searchForm;
 
-   ...ctor, getters, setters...
+   ...
 }
 ```
 
@@ -47,7 +47,7 @@ AcceptMediaType<SearchPage> SEARCH_PAGE_TYPE =
 Then a search page can be accessed exactly like every other resource:
 
 ```java
-SearchPage searchPage = searchPageReference.get(SEARCH_PAGE_TYPE).getContent();
+SearchPage searchPage = searchPageReference.get(SEARCH_PAGE_TYPE).join();
 ```
 
 ### Using Forms
@@ -55,9 +55,8 @@ SearchPage searchPage = searchPageReference.get(SEARCH_PAGE_TYPE).getContent();
 As the media-type of the search page defines which controls are supposed to be on the forms, these parameters can be set directly into the Form to be submitted like this:
 
 ```java
-Form searchForm = searchPage.getSearchForm();
 searchForm.put("q", "my search term");
-Response<ResultPage> resultPage = searchForm.submit(RESULT_PAGE_TYPE);
+ResultPage resultPage = searchForm.submit(RESULT_PAGE_TYPE).join();
 ```
 
 After setting the necessary values, the `submit()` method needs to be called with the expected result media-types.
