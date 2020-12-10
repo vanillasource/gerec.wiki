@@ -19,13 +19,13 @@ To use one of these controls, a request might look like this:
 import static com.vanillasource.gerec.http.CacheControl.*;
 
 ...
-Person person = personReference.get(PERSON_TYPE, maxAge(10)).getContent();
+Person person = personReference.get(PERSON_TYPE, maxAge(10)).join();
 ```
 
 Multiple controls can be combined, even with conditions (see [[Optimistic locking]]):
 
 ```java
-Person person = personReference.get(PERSON_TYPE, maxAge(10).and(maxStale(10))).getContent();
+Person person = personReference.get(PERSON_TYPE, maxAge(10).and(maxStale(10))).join();
 ```
 
 Which in this case means that the client is willing to accept responses that are at most 10 seconds old, even if they are stale (the server did not intend for it to be cached for example).
