@@ -13,7 +13,7 @@ For example a representation of a *person* might look like this:
 }
 ```
 
-To create a proper media-type for this representation, first a protocol object needs to be created. This protocol object will be mostly [anemic](http://www.martinfowler.com/bliki/AnemicDomainModel.html), and should *not* be used as a domain model, only for the media-type specification. The object for the above format would look like this:
+To create a proper media-type for this representation, first a protocol object needs to be created:
 
 ```java
 public class Person {
