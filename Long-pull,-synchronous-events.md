@@ -41,7 +41,7 @@ eventsReference.get(
       mediaType("application/vnd.company.machinestatsstream-v1"),
       MACHINE_STATS_TYPE,
       stat -> System.out.println("New stat received: "+stat)
-   ));
+   )).join();
 ```
 
 This call will never return as long as events are successfully processed, and the server does not terminate the connection. The trick is that the media type will continuously read the server response, and for all complete items (lines) will call the `Consumer` passed as a lambda expression in the above example. It is basically a *callback* defined, which will be called immediately when a new item is parsed from the server.
