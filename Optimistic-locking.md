@@ -24,7 +24,7 @@ Implementing a conditional request workflow as above is easy, and no direct head
 
 ```java
 // 1. Get data from server
-Response<Person> personResponse = personReference.getResponse(PERSON_TYPE).join(); 
+ContentResponse<Person> personResponse = personReference.getResponse(PERSON_TYPE).join(); 
 
 // 2. Modify data
 Person john = personResponse.getContent();
