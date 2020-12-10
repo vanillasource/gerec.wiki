@@ -24,14 +24,14 @@ Implementing a conditional request workflow as above is easy, and no direct head
 
 ```java
 // 1. Get data from server
-Response<Person> personResponse = personReference.get(PERSON_TYPE); 
+Response<Person> personResponse = personReference.getResponse(PERSON_TYPE).join(); 
 
 // 2. Modify data
 Person john = personResponse.getContent();
 john.renameTo("Jack");
 
 // 3. Send data back to server, but only if not modified since step 1.
-personReference.put(PERSON_TYPE, john, personResponse.ifUnmodifiedSince());
+personReference.put(PERSON_TYPE, john, personResponse.ifUnmodifiedSince()).join();
 ```
 In step 3., the condition for the operation is supplied through the last parameter. The condition does not have to come from a response received from the same resource, it might be from some previous response if the workflow is more complex and involves more steps for example. It might even come from some response received long ago, that was not even part of this "transaction".
 
