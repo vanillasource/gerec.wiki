@@ -1,4 +1,4 @@
-It is possible to create media-types in which the response class is not fixed, but can be implementation of an interface, or subclasses of some base-class. The selection being deferred to the server side.
+It is possible to create media-types in which the response object is not of fixed type, but an implementation of an interface, or subclasses of some base-class. The selection being deferred to the server side.
 
 This might be appropriate, where the server supports multiple representations of a single resource, where these representations contain different behavior, or a different amount of data based on some hierarchical relationship between different types of the resource.
 
