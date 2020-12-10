@@ -21,7 +21,7 @@ public class Person {
    private int age;
    private ResourceReference spouse;
 
-   ...ctor, getters, setters...
+   ...
 }
 ```
 
