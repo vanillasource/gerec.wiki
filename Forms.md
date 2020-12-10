@@ -18,7 +18,7 @@ Most of the work to support Forms is generic, therefore Gerec has its own Forms,
 
 ```json
 { 
-  "target": "/search",
+  "href": "/search",
   "method": "GET"
 }
 ```
