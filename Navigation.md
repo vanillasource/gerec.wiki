@@ -50,6 +50,8 @@ Optional<Person> personMaybe = new Navigation<Person>(rootReference)
 ```
 
 This `Navigation` is described purely based on how to react to specific representations and has no
-notion of structures, ordering, let alone URIs or parameters.
+notion of structures, ordering, let alone URIs or parameters. Note that the ordering of
+`navigate()` calls has no bearing on what the navigation expects to receive, they merely configure
+the navigation instance. This example would work in any ordering of the `navigate()` calls.
 
 ...TODO...
