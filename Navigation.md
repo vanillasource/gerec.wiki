@@ -1,0 +1,55 @@
+While it is possible to manually code a REST client with the other mechanisms of Gerec,
+there are [some constraints](https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven) of RESTful HTTP communication that are still not addressed.
+
+It is not enough to have hypermedia, there are some other things too, like:
+
+* The server must be able to control their own namespace. This is not just about the clients
+not hardcoding URIs, but also hardcoding the *hierarchy* of resources. Some clients, even
+when following links assume that a certain representation will result at the link followed.
+This assumption restricts the server's ability to control its namespace and should not be used.
+
+* The client may enter a RESTful HTTP api with no prior knowledge of its structure, URIs,
+organization, etc. The only knowledge "allowed" are the Media-Types that the client supports,
+and a single, or a very limited amount of start URIs.
+
+* The client can essentially not expect to receive representations in any predefined order. It can
+only select server-provided options to advance its own state.
+
+This all means that the client can only define its work in terms of actions in response to specific
+representations, which may come in any order. It may additionally hold its own state or progress
+regarding the task at hand.
+
+## Example: Searching for a Person
+
+Let's assume the following RESTful HTTP application:
+
+* There is a *search page*, which has a single string search field in a form. This is the start of the API.
+* When a search is submitted there is a *result page*. This has "hits" as links to resources that fit
+the query. It may also optionally have a "next page" link on it to more hits.
+* Let's assume all found resources are *people*.
+
+The task we want to solve is to *search for all people named Jack, and then iterate the results until we
+find a retired one*. Note: this is of course a contrived example, and if there is such a use-case
+the best option is of course to have a specific search term or even a separate resource for it.
+
+The code for this would be written like this:
+
+```java
+Optional<Person> personMaybe = new Navigation<Person>(rootReference)
+  .navigate(SearchPage.MEDIA_TYPE, follow(searchPage -> searchPage.search("jack")))
+  .navigate(ResultsPage.MEDIA_TYPE, first(ResultsPage::iterate))
+  .navigate(Person.MEDIA_TYPE, (person, context) -> {
+    if (person.isRetired()) {
+      return context.finish(person);
+    } else {
+      return context.back();
+    }
+  })
+  .execute()
+  .join();
+```
+
+This `Navigation` is described purely based on how to react to specific representations and has no
+notion of structures, ordering, let alone URIs or parameters.
+
+...TODO...
