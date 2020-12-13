@@ -95,3 +95,6 @@ public final class ResultsPage {
   }
 }
 ```
+
+Note that the protocol objects should generally include all knowledge belonging to their media type. Like what links to follow, with what method, what forms to submit and with what data, etc. Protocol objects should not expose their `ResourceReference`s
+or `Form`s.
