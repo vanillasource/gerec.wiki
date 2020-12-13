@@ -3,21 +3,23 @@ there are [some constraints](https://roy.gbiv.com/untangled/2008/rest-apis-must-
 
 It is not enough to have hypermedia, there are some other things too, like:
 
-* The server must be able to control their own namespace. This is not just about the clients
+* The server must be able to control its own namespace. This is not just about the clients
 not hardcoding URIs, but also hardcoding the *hierarchy* of resources. Some clients, even
-when following links assume that a certain representation will result at the link followed.
-This assumption restricts the server's ability to control its namespace and should not be used.
+when following links assume that a certain resource and/or representation will result at the link followed.
+This assumption restricts the server's ability to control / update the use-case at hand.
 
-* The client may enter a RESTful HTTP api with no prior knowledge of its structure, URIs,
+* The client can only enter a RESTful HTTP api with no prior knowledge of its structure, URIs,
 organization, etc. The only knowledge "allowed" are the Media-Types that the client supports,
 and a single, or a very limited amount of start URIs.
 
-* The client can essentially not expect to receive representations in any predefined order. It can
-only select server-provided options to advance its own state.
+* The client can not process responses to any request directly. Directly processing the response
+would mean that the client assumes to know what the server will send. This assumption again
+codes implicit knowledge into the client.
 
 This all means that the client can only define its work in terms of actions in response to specific
-representations, which may come in any order. It may additionally hold its own state or progress
-regarding the task at hand.
+representations, which may come in at any time and in any order. 
+
+The client may however hold its own state or progress regarding the task at hand.
 
 ## Example: Searching for a Person
 
@@ -54,4 +56,42 @@ notion of structures, ordering, let alone URIs or parameters. Note that the orde
 `navigate()` calls has no bearing on what the navigation expects to receive, they merely configure
 the navigation instance. This example would work in any ordering of the `navigate()` calls.
 
-...TODO...
+The two page types are pretty simple:
+
+```java
+public final class SearchPage {
+  public static final AcceptType<SearchPage> MEDIA_TYPE = ...;
+  private final Form searchForm;
+
+  public SearchPage(Form searchForm) {
+    this.searchForm = searchForm;
+  }
+
+  public Request search(String query) {
+    return searchForm
+      .put("q", query)
+      .prepareSubmit();
+  }
+}
+
+public final class ResultsPage {
+  public static final AcceptType<ResultsPage> MEDIA_TYPE = ...;
+  private final List<ResourceReference> hits;
+  private final ResourceReference nextPage;
+
+  public ResultsPage(List<ResourceReference> hits, ResourceReference nextPage) {
+     this.hits = hits;
+     this.nextPage = nextPage;
+  }
+
+  public List<Request> iterate() {
+     List<ResourceReference> all = new ArrayList<>(hits);
+     if (nextPage != null) {
+       all.add(nextPage);
+     }
+     return all.stream()
+       .map(ResourceReference::prepareGet)
+       .collect(toList());
+  }
+}
+```
