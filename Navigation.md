@@ -37,7 +37,7 @@ the best option is of course to have a specific search term or even a separate r
 The code for this would be written like this:
 
 ```java
-Optional<Person> personMaybe = new Navigation<Person>(rootReference)
+Optional<Person> retiredJackMaybe = new Navigation<Person>(rootReference)
   .navigate(SearchPage.MEDIA_TYPE, follow(searchPage -> searchPage.search("jack")))
   .navigate(ResultsPage.MEDIA_TYPE, first(ResultsPage::iterate))
   .navigate(Person.MEDIA_TYPE, (person, context) -> {
